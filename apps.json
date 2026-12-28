@@ -23,6 +23,27 @@
   },
   "apps": [
     {
+      "id": "sukoon",
+      "name": "سُكون",
+      "tagline": "القرآن والأذكار والهدوء في مكان واحد.",
+      "version": "1.0",
+      "size": "27.9 ميجابايت",
+      "android": "7.0",
+      "permissions": "الإنترنت والإشعارات والتشغيل في الخلفية",
+      "network": "محتاج نت للصوت",
+      "icon": "assets/icons/sukoon.png?v=2",
+      "letter": "س",
+      "badge": null,
+      "description": [
+        "القرآن والأذكار والأدعية والمسبحة في مكان واحد، ومعاهم استوديو التركيز والهدوء وتمارين تنفس. فيه سجل يومي بيوريك اللي خلصته، وبيقولك أتممت أذكار اليوم ولا لسه."
+      ],
+      "note": null,
+      "screenshots": [],
+      "file": "apps/Sukoon-1.0.apk",
+      "fileName": "Sukoon-1.0.apk",
+      "hidden": false
+    },
+    {
       "id": "fatoura",
       "name": "فاتورة",
       "tagline": "فواتير محل الساعات في ثانية.",
@@ -189,27 +210,6 @@
       ],
       "file": "apps/DL1-1.2.0.apk",
       "fileName": "DL1-1.2.0.apk",
-      "hidden": false
-    },
-    {
-      "id": "sukoon",
-      "name": "سُكون",
-      "tagline": "القرآن والأذكار والهدوء في مكان واحد.",
-      "version": "1.0",
-      "size": "27.9 ميجابايت",
-      "android": "7.0",
-      "permissions": "الإنترنت والإشعارات والتشغيل في الخلفية",
-      "network": "محتاج نت للصوت",
-      "icon": "assets/icons/sukoon.png?v=2",
-      "letter": "س",
-      "badge": null,
-      "description": [
-        "القرآن والأذكار والأدعية والمسبحة في مكان واحد، ومعاهم استوديو التركيز والهدوء وتمارين تنفس. فيه سجل يومي بيوريك اللي خلصته، وبيقولك أتممت أذكار اليوم ولا لسه."
-      ],
-      "note": null,
-      "screenshots": [],
-      "file": "apps/Sukoon-1.0.apk",
-      "fileName": "Sukoon-1.0.apk",
       "hidden": false
     }
   ]
