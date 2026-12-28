@@ -6,6 +6,49 @@
     var baseTitle = document.title;
     var data = null;
 
+    // عدّاد صامت. لو السكربت مش متحمّل أو اتوقف، الصفحة بتكمل عادي من غيره.
+    var countQueue = [];
+
+    function flushCount() {
+        if (!window.goatcounter || typeof window.goatcounter.count !== 'function') return false;
+        while (countQueue.length) {
+            try {
+                window.goatcounter.count(countQueue.shift());
+            } catch (e) {
+                countQueue.length = 0;
+                return true;
+            }
+        }
+        return true;
+    }
+
+    function pushCount(item) {
+        countQueue.push(item);
+        if (flushCount()) return;
+        var tries = 0;
+        var timer = setInterval(function () {
+            if (flushCount() || ++tries > 40) clearInterval(timer);
+        }, 250);
+    }
+
+    function trackPage(path) {
+        pushCount({ path: path });
+    }
+
+    function trackEvent(name) {
+        pushCount({ path: name, event: true });
+    }
+
+    function trackVisitor() {
+        try {
+            if (window.localStorage.getItem('amr-seen') === '1') return;
+            window.localStorage.setItem('amr-seen', '1');
+        } catch (e) {
+            // متصفح خاص: بنحسبها زيارة عادي
+        }
+        trackEvent('visitor');
+    }
+
     var ICON_DOWNLOAD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M5 20h14"/></svg>';
     var ICON_BACK = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>';
     var ICON_CHEV = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>';
@@ -172,7 +215,20 @@
         root.innerHTML = app ? appPage(app) : profile();
         document.title = app ? app.name + ' — ' + (data.site.name || baseTitle) : baseTitle;
         window.scrollTo(0, 0);
+        trackPage(app ? '/app/' + app.id : '/');
     }
+
+    // كل دوسة على زر التحميل بتتسجل قبل ما الملف ينزل.
+    document.addEventListener('click', function (event) {
+        var node = event.target;
+        if (!node || !node.closest) return;
+        var link = node.closest('a.download, a.download-card');
+        if (!link) return;
+        var holder = link.closest('[data-app]');
+        var id = holder ? holder.getAttribute('data-app') : '';
+        if (!id) id = decodeURIComponent(location.hash.replace(/^#\/?/, '')).trim();
+        if (id) trackEvent('dl-' + id);
+    });
 
     fetch('apps.json', { cache: 'no-store' })
         .then(function (res) {
@@ -185,6 +241,7 @@
             if (!Array.isArray(data.apps)) data.apps = [];
             applyTheme();
             render();
+            trackVisitor();
             window.addEventListener('hashchange', render);
         })
         .catch(function () {
