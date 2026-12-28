@@ -1,0 +1,203 @@
+/* Amr Apps — the whole site is built from apps.json. */
+(function () {
+    'use strict';
+
+    var root = document.getElementById('app');
+    var baseTitle = document.title;
+    var data = null;
+
+    var ICON_DOWNLOAD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M5 20h14"/></svg>';
+    var ICON_BACK = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>';
+    var ICON_CHEV = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>';
+    var ICON_VERIFIED = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#2f7cf6" d="M12 1.8l2.5 1.9 3.1.2 1 3 2.5 1.8-1 3 1 3-2.5 1.8-1 3-3.1.2L12 22.2l-2.5-1.9-3.1-.2-1-3L2.9 15.3l1-3-1-3L5.4 7.5l1-3 3.1-.2z"/><path fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m8.3 12.3 2.5 2.4 4.9-5"/></svg>';
+
+    function esc(value) {
+        return String(value === null || value === undefined ? '' : value).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+    }
+
+    function visibleApps() {
+        return (data.apps || []).filter(function (app) { return !app.hidden; });
+    }
+
+    function absolute(path) {
+        if (!path) return '';
+        return /^https?:/i.test(path) ? path : path.replace(/^\.?\//, '');
+    }
+
+    function applyTheme() {
+        var theme = data.site.theme === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b0b0d' : '#a8a9b0');
+        var accent = data.site.accent;
+        if (accent && /^#[0-9a-fA-F]{6}$/.test(accent) && theme === 'light') {
+            document.documentElement.style.setProperty('--accent', accent);
+        } else if (theme === 'dark') {
+            document.documentElement.style.setProperty('--accent', '#e9b44c');
+        }
+    }
+
+    function avatar(site) {
+        var src = absolute(site.avatar);
+        if (src) {
+            return '<div class="avatar"><img src="' + esc(src) + '" alt="' + esc(site.name || '') + '" /></div>';
+        }
+        var letter = (site.name || site.brand || 'A').trim().charAt(0);
+        return '<div class="avatar" aria-hidden="true">' + esc(letter) + '</div>';
+    }
+
+    function appIcon(app, big) {
+        var cls = big ? 'app-icon' : 'card-icon';
+        var src = absolute(app.icon);
+        if (src) {
+            return '<span class="' + cls + '"><img src="' + esc(src) + '" alt="" loading="lazy" /></span>';
+        }
+        return '<span class="' + cls + '" aria-hidden="true">' + esc(app.letter || app.name.charAt(0)) + '</span>';
+    }
+
+    function badge(app) {
+        return app.badge ? '<span class="badge">' + esc(app.badge) + '</span>' : '';
+    }
+
+    function downloadLink(app, primary) {
+        if (!app.file) return '';
+        var href = /^https?:/i.test(app.file) ? app.file : absolute(app.file);
+        return '<a class="download' + (primary ? ' is-primary' : '') + '" href="' + esc(href) + '"' +
+            (app.fileName ? ' download="' + esc(app.fileName) + '"' : '') + '>' +
+            ICON_DOWNLOAD + '<span>حمّل التطبيق</span></a>';
+    }
+
+    function downloadCard(app) {
+        if (!app.file) return '';
+        var href = /^https?:/i.test(app.file) ? app.file : absolute(app.file);
+        return '<a class="download-card" href="' + esc(href) + '"' +
+            (app.fileName ? ' download="' + esc(app.fileName) + '"' : '') + '>' +
+            '<span>حمّل التطبيق</span><span class="dl-icon">' + ICON_DOWNLOAD + '</span></a>';
+    }
+
+    function steps() {
+        var items = (data.site.installSteps || []).map(function (step, i) {
+            return '<li><span class="n">' + (i + 1) + '</span><span>' + esc(step) + '</span></li>';
+        }).join('');
+        return '<section class="card block"><h2 class="block-title">إزاي تثبّت التطبيق</h2><ol class="steps">' + items + '</ol></section>';
+    }
+
+    function foot() {
+        return '<p class="foot">آخر تحديث: ' + esc(data.site.updated || '') + '</p>';
+    }
+
+    function card(app) {
+        return '<article class="card" data-app="' + esc(app.id) + '">' +
+            '<a class="card-head" href="#/' + encodeURIComponent(app.id) + '">' +
+                appIcon(app, false) +
+                '<span class="card-text">' +
+                    '<span class="card-name">' + esc(app.name) + badge(app) + '</span>' +
+                    '<span class="card-desc">' + esc(app.tagline || '') + '</span>' +
+                '</span>' +
+                '<span class="chev">' + ICON_CHEV + '</span>' +
+            '</a>' +
+            downloadLink(app, false) +
+            (app.fileName ? '<p class="card-hint">' + esc(app.size || '') + ' · أندرويد ' + esc(app.android || '') + ' وأحدث</p>' : '') +
+        '</article>';
+    }
+
+    function profile() {
+        var site = data.site;
+        var apps = visibleApps();
+        return '<header class="profile">' +
+                avatar(site) +
+                '<h1 class="name">' + esc(site.name || site.brand || '') + (site.verified ? ICON_VERIFIED : '') + '</h1>' +
+                (site.handle ? '<span class="handle" dir="ltr">' + esc(site.handle) + '</span>' : '') +
+            '</header>' +
+            (site.intro ? '<p class="intro-pill">' + esc(site.intro) + '</p>' : '') +
+            '<h2 class="section-title">التطبيقات</h2>' +
+            '<div class="cards">' + apps.map(card).join('') + '</div>' +
+            steps() +
+            foot();
+    }
+
+    function facts(app) {
+        var rows = [
+            ['الإصدار', app.version],
+            ['حجم الملف', app.size],
+            ['أقل إصدار أندرويد', app.android ? 'أندرويد ' + app.android + ' وأحدث' : ''],
+            ['الأذونات', app.permissions],
+            ['الإنترنت', app.network],
+            ['اسم الملف', app.fileName]
+        ].filter(function (r) { return r[1]; });
+        return '<dl class="facts">' + rows.map(function (r) {
+            return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>';
+        }).join('') + '</dl>';
+    }
+
+    function shots(app) {
+        var list = (app.screenshots || []).filter(function (s) { return s && s.src; });
+        if (!list.length) {
+            return '<section class="card block"><h2 class="block-title">من التطبيق</h2>' +
+                '<p class="empty">لسه مفيش لقطات شاشة. هتتضاف هنا أول ما تتوفر.</p></section>';
+        }
+        var body = list.map(function (s) {
+            return '<figure class="shot"><img src="' + esc(absolute(s.src)) + '" alt="' + esc(s.caption || app.name) + '" loading="lazy" />' +
+                (s.caption ? '<figcaption>' + esc(s.caption) + '</figcaption>' : '') + '</figure>';
+        }).join('');
+        return '<section class="card block"><h2 class="block-title">من التطبيق</h2><div class="shots">' + body + '</div></section>';
+    }
+
+    function appPage(app) {
+        var paras = (app.description || []).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
+        var note = app.note && app.note.title
+            ? '<section class="card block"><div class="note"><h3>' + esc(app.note.title) + '</h3><p>' + esc(app.note.body || '') + '</p></div></section>'
+            : '';
+        return '<a class="back" href="#/">' + ICON_BACK + '<span>كل التطبيقات</span></a>' +
+            '<header class="app-hero">' + appIcon(app, true) +
+                '<h1 class="app-name">' + esc(app.name) + '</h1>' +
+                '<p class="app-tagline">' + esc(app.tagline || '') + '</p>' +
+                (app.badge ? '<span class="badge">' + esc(app.badge) + '</span>' : '') +
+            '</header>' +
+            downloadCard(app) +
+            '<p class="card-hint">' + esc(app.size || '') + ' · الإصدار ' + esc(app.version || '') + '</p>' +
+            '<section class="card block"><h2 class="block-title">معلومات</h2>' + facts(app) + '</section>' +
+            (paras ? '<section class="card block"><h2 class="block-title">عن التطبيق</h2><div class="paras">' + paras + '</div></section>' : '') +
+            note +
+            shots(app) +
+            steps() +
+            foot();
+    }
+
+    function render() {
+        var id = decodeURIComponent(location.hash.replace(/^#\/?/, '')).trim();
+        var app = id ? visibleApps().filter(function (a) { return a.id === id; })[0] : null;
+        root.innerHTML = app ? appPage(app) : profile();
+        document.title = app ? app.name + ' — ' + (data.site.name || baseTitle) : baseTitle;
+        window.scrollTo(0, 0);
+    }
+
+    fetch('apps.json', { cache: 'no-store' })
+        .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+        })
+        .then(function (json) {
+            data = json;
+            if (!data.site) data.site = {};
+            if (!Array.isArray(data.apps)) data.apps = [];
+            applyTheme();
+            render();
+            window.addEventListener('hashchange', render);
+        })
+        .catch(function () {
+            root.innerHTML = '<p class="error">مش قادر أحمّل قائمة التطبيقات دلوقتي. جرّب تحديث الصفحة بعد شوية.</p>';
+        });
+})();
+
+// أي دوسة على الكارت نفسه تفتح صفحة التطبيق، وأي دوسة على لينك جوه الكارت (زي زر التحميل) تفضل زي ما هي.
+document.addEventListener('click', function (event) {
+    var node = event.target;
+    if (!node || !node.closest) return;
+    var card = node.closest('.card[data-app]');
+    if (!card) return;
+    if (node.closest('a')) return;
+    location.hash = '#/' + encodeURIComponent(card.getAttribute('data-app'));
+});
