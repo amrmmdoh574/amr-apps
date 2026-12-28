@@ -149,16 +149,18 @@
     function profile() {
         var site = data.site;
         var apps = visibleApps();
-        return '<header class="profile">' +
-                avatar(site) +
-                '<h1 class="name">' + esc(site.name || site.brand || '') + (site.verified ? ICON_VERIFIED : '') + '</h1>' +
-                (site.handle ? '<span class="handle" dir="ltr">' + esc(site.handle) + '</span>' : '') +
-            '</header>' +
-            (site.intro ? '<p class="intro-pill">' + esc(site.intro) + '</p>' : '') +
-            '<h2 class="section-title">التطبيقات</h2>' +
-            '<div class="cards">' + apps.map(card).join('') + '</div>' +
-            steps() +
-            foot();
+        return '<nav class="topbar"><a class="brand-mark" href="#/" aria-label="الرئيسية"><span class="brand-symbol">A</span><span>AMR <b>APPS</b></span></a><a class="top-link" href="#apps">استكشف التطبيقات <span>↙</span></a></nav>' +
+            '<section class="hero"><div class="hero-copy"><span class="eyebrow"><i></i> مساحة المطور الرسمية</span>' +
+            '<h1>أفكار ذكية.<br><em>تطبيقات</em> تصنع الفرق.</h1>' +
+            '<p>' + esc(site.intro || 'اكتشف مجموعة من تطبيقات أندرويد المصممة لتسهيل يومك.') + '</p>' +
+            '<div class="hero-actions"><a class="hero-cta" href="#apps">استكشف التطبيقات <span>←</span></a><span class="hero-note">صناعة مستقلة بواسطة ' + esc(site.name || 'عمرو') + '</span></div></div>' +
+            '<div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-glow"></div><div class="hero-device"><div class="device-top"><span></span><span></span></div><div class="device-logo">A<span>.</span></div><div class="device-caption">IDEAS IN<br>YOUR HAND</div><div class="device-bars"><i></i><i></i><i></i></div></div><span class="float-chip chip-one">✦ ابتكار مستمر</span><span class="float-chip chip-two">ANDROID / APPS</span></div></section>' +
+            '<section class="trust-row"><div><b>' + apps.length + '</b><span>تطبيقات متاحة</span></div><div><b>100%</b><span>تطوير مستقل</span></div><div><b>∞</b><span>أفكار جديدة</span></div></section>' +
+            '<section class="catalog" id="apps"><div class="catalog-heading"><div><span class="eyebrow">المكتبة الرقمية</span><h2 class="section-title">اكتشف تطبيقاتنا</h2><p>أدوات عملية وتجارب رقمية في مكان واحد.</p></div><span class="catalog-count">' + apps.length + ' تطبيقات</span></div>' +
+            '<label class="search-box"><span>⌕</span><input id="app-search" type="search" placeholder="ابحث عن تطبيق بالاسم أو الوظيفة..." autocomplete="off"><kbd>بحث</kbd></label>' +
+            '<div class="cards" id="app-cards">' + apps.map(card).join('') + '</div><p class="no-results" id="no-results" hidden>مفيش تطبيق مطابق لبحثك. جرّب كلمة تانية.</p></section>' +
+            '<section class="install-panel"><div class="install-icon">↓</div><div><span class="eyebrow">ابدأ في دقائق</span><h2>تثبيت بسيط، واستخدام أسهل.</h2><p>اختار التطبيق المناسب ليك واتبع خطوات التثبيت الظاهرة في صفحة التفاصيل.</p></div></section>' +
+            '<footer class="site-footer"><a class="brand-mark" href="#/"><span class="brand-symbol">A</span><span>AMR <b>APPS</b></span></a><span>صُنع بشغف في مصر <b>✦</b></span><span>© ' + new Date().getFullYear() + ' AMR APPS</span></footer>';
     }
 
     function facts(app) {
@@ -217,6 +219,20 @@
         window.scrollTo(0, 0);
         trackPage(app ? '/app/' + app.id : '/');
     }
+
+    document.addEventListener('input', function (event) {
+        if (!event.target || event.target.id !== 'app-search') return;
+        var query = event.target.value.trim().toLocaleLowerCase('ar');
+        var cards = document.querySelectorAll('#app-cards [data-app]');
+        var shown = 0;
+        Array.prototype.forEach.call(cards, function (item) {
+            var match = item.textContent.toLocaleLowerCase('ar').indexOf(query) !== -1;
+            item.hidden = !match;
+            if (match) shown++;
+        });
+        var empty = document.getElementById('no-results');
+        if (empty) empty.hidden = shown !== 0;
+    });
 
     // كل دوسة على زر التحميل بتتسجل قبل ما الملف ينزل.
     document.addEventListener('click', function (event) {
