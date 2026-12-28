@@ -63,7 +63,7 @@
       "android": "8.0",
       "permissions": "الإنترنت والميكروفون",
       "network": "النت للميزات الذكية بس",
-      "icon": null,
+      "icon": "assets\/icons\/zakerli.png",
       "letter": "ز",
       "badge": null,
       "description": [
@@ -74,7 +74,16 @@
         "title": "محتاج مفتاح Gemini من عندك",
         "body": "الشاشات اللي بتستخدم الذكاء الاصطناعي مش هتشتغل غير لما تحط مفتاح Gemini خاص بيك في إعدادات التطبيق. بتجيب المفتاح من aistudio.google.com، وبتحطه مرة واحدة. من غير المفتاح، باقي التطبيق شغال عادي."
       },
-      "screenshots": [],
+      "screenshots": [
+        {
+          "src": "assets\/shots\/zakerli-1.png",
+          "caption": ""
+        },
+        {
+          "src": "assets\/shots\/zakerli-2.png",
+          "caption": ""
+        }
+      ],
       "file": "apps\/Zakerli-1.0.apk",
       "fileName": "Zakerli-1.0.apk",
       "hidden": false
