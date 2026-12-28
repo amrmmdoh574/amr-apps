@@ -188,7 +188,7 @@
             window.addEventListener('hashchange', render);
         })
         .catch(function () {
-            root.innerHTML = '<p class="error">مش قادر أحمّل قائمة التطبيقات دلوقتي. جرّب تحديث الصفحة بعد شوية.</p>';
+            root.innerHTML = '<p class="error">الموقع لسه بيتجهّز. جرّب تحديث الصفحة بعد دقيقة.</p>';
         });
 })();
 
