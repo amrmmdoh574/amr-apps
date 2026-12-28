@@ -3,10 +3,11 @@
     "brand": "AMR APPS",
     "name": "عمرو",
     "handle": "@amr",
-    "avatar": null,
+    "avatar": "assets\/avatar.png",
     "verified": true,
+    "theme": "light",
     "title": "تطبيقات صغيرة تعمل بجد.",
-    "intro": "تطبيقات أندرويد صغيرة، بتشتغل من غير نت. اضغط على أي تطبيق تشوف تفاصيله.",
+    "intro": "تطبيقات أندرويد . اضغط على أي تطبيق تشوف تفاصيله.",
     "about": [
       "الموقع ده بيجمع التطبيقات اللي بعملها بنفسي. مفيش شركة وراه ومفيش فريق، وكل تطبيق بيتحدّث لما يبقى فيه حاجة تستاهل.",
       "مفيش تحليلات ولا تتبع ولا سكربتات من مواقع تانية على الصفحة دي."
@@ -18,7 +19,6 @@
       "اضغط تثبيت. التطبيقات هنا مش على جوجل بلاي، فممكن Play Protect يعرض تحذير، اختار التثبيت على أي حال."
     ],
     "accent": "#14161c",
-    "theme": "light",
     "updated": "28 ديسمبر 2026"
   },
   "apps": [
@@ -31,7 +31,7 @@
       "android": "7.0",
       "permissions": "ولا إذن",
       "network": "مش محتاج نت",
-      "icon": "assets/icons/fatoura.png",
+      "icon": "assets\/icons\/fatoura.png",
       "letter": "ف",
       "badge": null,
       "description": [
@@ -46,11 +46,11 @@
       },
       "screenshots": [
         {
-          "src": "assets/shots/fatoura-receipt.png",
+          "src": "assets\/shots\/fatoura-receipt.png",
           "caption": "فاتورة حقيقية طلّعها التطبيق."
         }
       ],
-      "file": "apps/Fatoura-1.0.apk",
+      "file": "apps\/Fatoura-1.0.apk",
       "fileName": "Fatoura-1.0.apk",
       "hidden": false
     },
@@ -75,7 +75,7 @@
         "body": "الشاشات اللي بتستخدم الذكاء الاصطناعي مش هتشتغل غير لما تحط مفتاح Gemini خاص بيك في إعدادات التطبيق. بتجيب المفتاح من aistudio.google.com، وبتحطه مرة واحدة. من غير المفتاح، باقي التطبيق شغال عادي."
       },
       "screenshots": [],
-      "file": "apps/Zakerli-1.0.apk",
+      "file": "apps\/Zakerli-1.0.apk",
       "fileName": "Zakerli-1.0.apk",
       "hidden": false
     },
@@ -88,7 +88,7 @@
       "android": "7.0",
       "permissions": "الإنترنت، الواي فاي، الإشعارات، التخزين، حالة الهاتف",
       "network": "لازم نفس شبكة الراوتر",
-      "icon": "assets/icons/routery.png",
+      "icon": "assets\/icons\/routery.png",
       "letter": "ر",
       "badge": "تجريبي",
       "description": [
@@ -100,7 +100,7 @@
         "body": "التطبيق ده متجربش على راوتر حقيقي. اتبنى على توثيق عام لعائلات ZTE، ومش مضمون إنه يشتغل على موديلك أو إنه يلاقي كل الأجهزة. جرّبه على مسؤوليتك."
       },
       "screenshots": [],
-      "file": "apps/Routry-Pro-1.0.apk",
+      "file": "apps\/Routry-Pro-1.0.apk",
       "fileName": "Routry-Pro-1.0.apk",
       "hidden": false
     }
