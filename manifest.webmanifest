@@ -1,0 +1,38 @@
+{
+  "id": "/amr-apps/",
+  "name": "عمرو — تطبيقات أندرويد",
+  "short_name": "تطبيقاتي",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/amr-apps/",
+  "scope": "/amr-apps/",
+  "display": "standalone",
+  "background_color": "#080b14",
+  "theme_color": "#080b14",
+  "icons": [
+    {
+      "src": "assets/icons/site-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/site-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/site-icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/icons/site-icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
