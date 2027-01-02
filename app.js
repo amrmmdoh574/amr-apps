@@ -177,6 +177,18 @@
         }).join('') + '</dl>';
     }
 
+    function showcase(app) {
+        var s = app.showcase;
+        if (!s || !s.src) return '';
+        var src = absolute(s.src);
+        return '<section class="card block"><h2 class="block-title">' + esc(s.title || 'نظرة على التطبيق') + '</h2>' +
+            '<figure class="shot">' +
+            '<a class="shot-link" href="' + esc(src) + '" target="_blank" rel="noopener"><img src="' + esc(src) + '" alt="' + esc(s.alt || app.name) + '" loading="lazy" /></a>' +
+            (s.caption ? '<figcaption>' + esc(s.caption) + '</figcaption>' : '') +
+            '<figcaption class="shot-hint">اضغط على الصورة تفتح بحجمها الكامل.</figcaption>' +
+            '</figure></section>';
+    }
+
     function shots(app) {
         var list = (app.screenshots || []).filter(function (s) { return s && s.src; });
         if (!list.length) {
@@ -184,7 +196,7 @@
                 '<p class="empty">لسه مفيش لقطات شاشة. هتتضاف هنا أول ما تتوفر.</p></section>';
         }
         var body = list.map(function (s) {
-            return '<figure class="shot"><img src="' + esc(absolute(s.src)) + '" alt="' + esc(s.caption || app.name) + '" loading="lazy" />' +
+            return '<figure class="shot' + (s.portrait ? ' is-portrait' : '') + '"><img src="' + esc(absolute(s.src)) + '" alt="' + esc(s.caption || app.name) + '" loading="lazy" />' +
                 (s.caption ? '<figcaption>' + esc(s.caption) + '</figcaption>' : '') + '</figure>';
         }).join('');
         return '<section class="card block"><h2 class="block-title">من التطبيق</h2><div class="shots">' + body + '</div></section>';
@@ -206,6 +218,7 @@
             '<section class="card block"><h2 class="block-title">معلومات</h2>' + facts(app) + '</section>' +
             (paras ? '<section class="card block"><h2 class="block-title">عن التطبيق</h2><div class="paras">' + paras + '</div></section>' : '') +
             note +
+            showcase(app) +
             shots(app) +
             steps() +
             foot();
